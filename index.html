@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dear Santa - Nothing But Joy | Christmas Invitation</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Myanmar:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- PDF.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #45060d;
+      --bg-red: #8b111e;
+      --env-body: #780c17;
+      --env-flap: #991321;
+      --env-pocket: #630912;
+      --gold: #f3d68b;
+      --gold-deep: #c99b3b;
+      --cream: #fffaf0;
+      --text-dark: #3b080e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at center, var(--bg-red) 0%, var(--bg-dark) 100%);
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 14px 16px;
+      color: var(--cream);
+    }
+
+    /* Desktop Background Image (Opacity 25%) */
+    .bg-image-layer {
+      position: fixed;
+      inset: 0;
+      background-image: url('desktop%20bg.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Auto-Switch to Phone Background on Mobile / Portrait Screens */
+    @media (max-width: 768px), (orientation: portrait) {
+      .bg-image-layer {
+        background-image: url('Phone%20bg_2.jpg');
+      }
+    }
+
+    /* Varied Size Falling Snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -40px;
+      color: #ffffff;
+      user-select: none;
+      will-change: transform;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(var(--drift), 52vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift) * -0.5), 108vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Fixed Stage Container */
+    .main-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Header Title above Envelope */
+    .intro-header {
+      text-align: center;
+      margin-bottom: clamp(18px, 4vh, 28px);
+      width: 100%;
+    }
+
+    .intro-header.hidden {
+      display: none;
+    }
+
+    .intro-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 8.5vw, 2.8rem);
+      color: #ffffff;
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .intro-main {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+      letter-spacing: clamp(1.5px, 0.8vw, 3px);
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Envelope Wrapper */
+    .envelope-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-stage.opened-hide {
+      display: none;
+    }
+
+    .envelope-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      display: flex;
+      justify-content: center;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(82vw, 340px);
+      aspect-ratio: 3 / 2;
+      background: var(--env
